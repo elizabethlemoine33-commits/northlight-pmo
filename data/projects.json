@@ -1,7 +1,7 @@
 {
-  "refreshed_at": "2026-11-28T02:13:42.168Z",
-  "triggered_by": "phase-dashboard-commit",
-  "open_total": 23,
+  "refreshed_at": "2026-11-29T23:00:30.167Z",
+  "triggered_by": "schedule",
+  "open_total": 25,
   "projects": [
     {
       "id": "northlight-os",
@@ -383,13 +383,31 @@
       "current_phase": "3",
       "current_phase_title": "Safety, Daily Use and Results",
       "phase_started": "2026-11-27",
-      "open_count": 0,
-      "backlog_count": 2,
-      "ready_count": 0,
+      "open_count": 2,
+      "backlog_count": 18,
+      "ready_count": 2,
       "in_progress_count": 0,
       "done_count": 0,
-      "top_items": [],
-      "ready_items": [],
+      "top_items": [
+        {
+          "name": "P3 WP0 Safety and recovery",
+          "priority": "normal"
+        },
+        {
+          "name": "P3 Work opportunity goal in the app (Elizabeth, no code)",
+          "priority": "normal"
+        }
+      ],
+      "ready_items": [
+        {
+          "name": "P3 WP0 Safety and recovery",
+          "priority": "normal"
+        },
+        {
+          "name": "P3 Work opportunity goal in the app (Elizabeth, no code)",
+          "priority": "normal"
+        }
+      ],
       "in_progress_items": [],
       "done_items": [],
       "decisions": [],
