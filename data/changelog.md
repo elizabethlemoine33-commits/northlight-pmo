@@ -103,3 +103,4 @@
 | 2026-11-24 | phase-dashboard-commit | 11 projects swept · 25 open items |
 | 2026-11-25 | schedule | 11 projects swept · 21 open items |
 | 2026-11-27 | phase-dashboard-commit | 11 projects swept · 23 open items |
+| 2026-11-29 | schedule | 11 projects swept · 25 open items |
