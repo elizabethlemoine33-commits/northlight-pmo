@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-11-30 | Round 1: WP1 to WP3 built | Pull requests open for review: WP1 bigger notes box (59), WP2 Today in batches of 15 (60), WP3 goal filter shows only that goal's stage (61). Each with tests; all pass, smoke OK. Installer built at the end of Round 1. | Phase 3 — 5% (WP0 done, 3 in review) |
 | 2026-11-30 | WP0 done, WP1 started | PR 58 (version 0.5.2) merged and installed; About shows the versions. WP0 complete (PRs 53, 54, 55, 57, 58). WP1 (bigger notes box) started. | Phase 3 — 5% (1 of 20 done) |
 | 2026-11-30 | WP0 last part in review | 0.5.1 (PR 57, form fix) merged and installed; forms confirmed working. PR 58 (version 0.5.2): Settings About section, release routine (docs/RELEASE.md), smoke test checks About; 0.5.2 installer built. WP0 card in review; closes when PR 58 is merged and installed. | Phase 3 — 0% (WP0 in review) |
 | 2026-11-30 | WP0 regression fixed (0.5.1) | Installed 0.5.0 refused every form button (Chromium sends Origin null on a form post under a no-referrer policy; the new origin check treated it as another website). Nothing lost. Fixed in pull request 57 (version 0.5.1), with a real-window smoke test (npm run smoke) added to the release routine. 0.5.1 installer built; waiting for Elizabeth to merge and install. | Phase 3 — 0% (1 item in progress) |
