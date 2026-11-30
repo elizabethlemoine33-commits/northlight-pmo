@@ -37,4 +37,6 @@ Set `status` in `registry.json`. When a project is `paused` or `closed`, also se
 | `paused` | On hold on purpose. Will resume when Elizabeth chooses. | No: Sam and the dashboards skip it |
 | `closed` | Finished or set aside. Board kept for reference only. | No: Sam and the dashboards skip it |
 
+A back-end system that Elizabeth does not steer (the Standing PMO itself) is marked `"hidden": true`. The Focus page and Sam leave it out. It is still refreshed and keeps its dashboards.
+
 To reopen a board, change `status` back and clear `status_since` and `status_reason`. Nothing is archived or deleted, so no history is lost.
