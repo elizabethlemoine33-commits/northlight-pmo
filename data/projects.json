@@ -1,7 +1,7 @@
 {
-  "refreshed_at": "2026-11-30T17:17:06.397Z",
+  "refreshed_at": "2026-11-30T18:11:55.752Z",
   "triggered_by": "manual",
-  "open_total": 20,
+  "open_total": 17,
   "projects": [
     {
       "id": "northlight-os",
@@ -10,6 +10,7 @@
       "status": "live",
       "status_since": null,
       "status_reason": null,
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-dispatcher",
       "clickup_list_id": "901715263627",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/os/phase-16.html",
@@ -112,6 +113,7 @@
       "status": "closed",
       "status_since": "2026-11-30",
       "status_reason": "Elizabeth closed it; wind-down is finished. Board kept for reference.",
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-meetings-desktop",
       "clickup_list_id": "901714819070",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/meetings/phase-7.html",
@@ -138,6 +140,7 @@
       "status": "live",
       "status_since": null,
       "status_reason": null,
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-vault",
       "clickup_list_id": "901715263639",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/vault/phase-1.html",
@@ -189,17 +192,18 @@
       "status": "live",
       "status_since": null,
       "status_reason": null,
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/bynorthlight-site",
       "clickup_list_id": "901715263634",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/website/phase-9.html",
       "current_phase": "9",
       "current_phase_title": "Site Rework: Who We Help, Case Studies & Site Standards",
       "phase_started": "2026-09-28",
-      "open_count": 9,
+      "open_count": 8,
       "backlog_count": 2,
-      "ready_count": 8,
+      "ready_count": 7,
       "in_progress_count": 1,
-      "done_count": 87,
+      "done_count": 88,
       "top_items": [
         {
           "name": "Review EveryExpert results and decide whether to keep the free Coffee Chat listing",
@@ -270,11 +274,11 @@
       ],
       "activity": {
         "created_last_14d": 2,
-        "done_last_14d": 2,
+        "done_last_14d": 3,
         "stale_in_progress": [
           {
             "name": "Review EveryExpert results and decide whether to keep the free Coffee Chat listing",
-            "days_untouched": 16
+            "days_untouched": 0
           }
         ]
       },
@@ -288,6 +292,7 @@
       "status": "closed",
       "status_since": "2026-11-30",
       "status_reason": "Elizabeth closed it; no build planned. Board kept for reference.",
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-skills-market",
       "clickup_list_id": "901715263636",
       "dashboard_url": null,
@@ -314,6 +319,7 @@
       "status": "closed",
       "status_since": "2026-11-30",
       "status_reason": "Elizabeth closed it; no build planned. Board kept for reference.",
+      "hidden": false,
       "github": null,
       "clickup_list_id": "901715263638",
       "dashboard_url": null,
@@ -340,6 +346,7 @@
       "status": "paused",
       "status_since": "2026-11-30",
       "status_reason": "No active work on this board. It will be resumed when Elizabeth chooses; not stalled.",
+      "hidden": false,
       "github": null,
       "clickup_list_id": "901715263629",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/advisory-board/phase-2.html",
@@ -363,9 +370,10 @@
       "id": "social-media",
       "name": "Social Media",
       "slug": "social-media",
-      "status": "in-progress",
-      "status_since": null,
-      "status_reason": null,
+      "status": "closed",
+      "status_since": "2026-11-30",
+      "status_reason": "Elizabeth closed it; the founder campaign and its content calendar are finished. Board kept for reference.",
+      "hidden": false,
       "github": null,
       "clickup_list_id": null,
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/social-media/phase-1.html",
@@ -392,6 +400,7 @@
       "status": "building",
       "status_since": null,
       "status_reason": null,
+      "hidden": true,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-pmo",
       "clickup_list_id": "901715263633",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/standing-pmo/phase-3.html",
@@ -422,28 +431,21 @@
       "status": "building",
       "status_since": null,
       "status_reason": null,
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-connections",
       "clickup_list_id": "1600440000002370",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/northlight-connections/phase-3.html",
       "current_phase": "3",
       "current_phase_title": "Safety, Daily Use and Results",
       "phase_started": "2026-11-27",
-      "open_count": 4,
-      "backlog_count": 15,
+      "open_count": 2,
+      "backlog_count": 12,
       "ready_count": 1,
-      "in_progress_count": 3,
-      "done_count": 1,
+      "in_progress_count": 1,
+      "done_count": 6,
       "top_items": [
         {
-          "name": "P3 WP3 Goal filter shows only that goal's stage",
-          "priority": "normal"
-        },
-        {
-          "name": "P3 WP2 Today in batches of 15",
-          "priority": "normal"
-        },
-        {
-          "name": "P3 WP1 Bigger notes box (5,000 characters)",
+          "name": "P3 WP6 Menu revamp (option A recommended)",
           "priority": "normal"
         },
         {
@@ -459,6 +461,20 @@
       ],
       "in_progress_items": [
         {
+          "name": "P3 WP6 Menu revamp (option A recommended)",
+          "priority": "normal"
+        }
+      ],
+      "done_items": [
+        {
+          "name": "P3 WP5 Layout pass: person card, Today dashboard, row template, names",
+          "priority": "normal"
+        },
+        {
+          "name": "P3 WP4 Booked meeting day and time on the person page",
+          "priority": "normal"
+        },
+        {
           "name": "P3 WP3 Goal filter shows only that goal's stage",
           "priority": "normal"
         },
@@ -471,26 +487,12 @@
           "priority": "normal"
         }
       ],
-      "done_items": [
-        {
-          "name": "P3 WP0 Safety and recovery",
-          "priority": "normal"
-        }
-      ],
       "activity": {
         "created_last_14d": 21,
-        "done_last_14d": 2,
+        "done_last_14d": 7,
         "stale_in_progress": [
           {
-            "name": "P3 WP3 Goal filter shows only that goal's stage",
-            "days_untouched": 0
-          },
-          {
-            "name": "P3 WP2 Today in batches of 15",
-            "days_untouched": 0
-          },
-          {
-            "name": "P3 WP1 Bigger notes box (5,000 characters)",
+            "name": "P3 WP6 Menu revamp (option A recommended)",
             "days_untouched": 0
           }
         ]
@@ -505,6 +507,7 @@
       "status": "building",
       "status_since": null,
       "status_reason": null,
+      "hidden": false,
       "github": "https://github.com/elizabethlemoine33-commits/northlight-dispatcher",
       "clickup_list_id": "1600440000005647",
       "dashboard_url": "https://elizabethlemoine33-commits.github.io/northlight-pmo/finance-tab/phase-1.html",
