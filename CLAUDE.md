@@ -21,3 +21,20 @@ Append to `C:\Users\erand\Desktop\northlight-pmo\[slug]\update-log.md` (newest f
 ## Registry
 
 Project list IDs and ClickUp folder IDs are in `C:\Users\erand\Desktop\northlight-pmo\data\registry.json`. Read it before asking Elizabeth which list to use.
+
+Every project has its own ClickUp list. Two projects must never share a `clickup_list_id`: the PMO counts and Sam's weekly check would count the same tasks twice (this happened with Finance Tab and Northlight OS until 2026-11-30).
+
+## Project status values
+
+Set `status` in `registry.json`. When a project is `paused` or `closed`, also set `status_since` (YYYY-MM-DD) and `status_reason`.
+
+| Status | Meaning | Open work counted? |
+|---|---|---|
+| `pre-build` | Registered idea, no work started yet | Yes |
+| `building` | Being built now | Yes |
+| `live` | Running in production, with ongoing changes | Yes |
+| `in-progress` | Ongoing, not a build (for example a campaign) | Yes |
+| `paused` | On hold on purpose. Will resume when Elizabeth chooses. | No: Sam and the dashboards skip it |
+| `closed` | Finished or set aside. Board kept for reference only. | No: Sam and the dashboards skip it |
+
+To reopen a board, change `status` back and clear `status_since` and `status_reason`. Nothing is archived or deleted, so no history is lost.
