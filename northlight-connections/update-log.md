@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-11-30 | Round 1: WP4 merged, WP5 started | Pull request 62 merged: booked meeting day and time. WP5 (layout pass) started in four slices: person card, names, Today dashboard and row template, People filters and action slots. The installer for WP1 to WP4 is built at the end of the round. | Phase 3 — 25% (5 of 20 done) |
 | 2026-11-30 | Round 1: WP4 built | Pull request 62 open for review: booked meeting day and time on the person page (new column, calendar import reads the Halifax time, banner at the top right until Held, manual field, Today note and People Meeting column). 226 tests pass. WP5 (layout pass) and WP6 (menu) still to come. | Phase 3 — 20% (4 of 20 done, WP4 in review) |
 | 2026-11-30 | Round 1: WP1 to WP3 merged, WP4 started | Pull requests 59, 60 and 61 merged (a docs conflict between 60 and 61 was resolved). WP1 bigger notes box, WP2 Today in batches of 15, WP3 goal filter shows only that goal's stage are done. The installer for them is built at the end of the round. WP4 (booked meeting day and time) started. | Phase 3 — 20% (4 of 20 done) |
 | 2026-11-30 | Round 1: WP1 to WP3 built | Pull requests open for review: WP1 bigger notes box (59), WP2 Today in batches of 15 (60), WP3 goal filter shows only that goal's stage (61). Each with tests; all pass, smoke OK. Installer built at the end of Round 1. | Phase 3 — 5% (WP0 done, 3 in review) |
