@@ -104,7 +104,7 @@
     <div class="progress-bar-fill" style="width: 0%;"></div>
   </div>
   <div class="progress-counts">
-    <div class="progress-count"><strong>0</strong> of <strong>20</strong> work items done</div>
+    <div class="progress-count"><strong>0</strong> of <strong>20</strong> work items done, <strong>1</strong> in progress (3 pull requests open, none merged yet)</div>
     <div class="progress-count"><strong>4</strong> build rounds (safety first, then three rounds)</div>
     <div class="progress-count"><strong>1</strong> pull request per package; Elizabeth merges</div>
   </div>
@@ -121,7 +121,7 @@
 
     <div class="card-sublabel">Before Round 1 — safety and recovery</div>
     <table class="block-table"><tbody>
-      <tr><td style="width: 80%"><div class="block-name">WP0 Safety and recovery</div><div class="block-note">Backup before every migration, undo for automatic changes, update files cannot move stages on their own, untrusted-text rules, local server accepts only the app, export and Forget cover every new field, audit events, Electron kept current</div></td><td><span class="badge badge-notstarted">Not started</span></td></tr>
+      <tr><td style="width: 80%"><div class="block-name">WP0 Safety and recovery</div><div class="block-note">Built and waiting for review: local server hardening (PR 53), verified safety copies and restore check (PR 54), undo for automatic runs (PR 55). Still to build: Electron version line in Settings and release routine; audit and Forget coverage for new fields as each package adds them</div></td><td><span class="badge badge-inprogress">In progress</span></td></tr>
     </tbody></table>
 
     <div class="card-sublabel">Round 1 — quick wins</div>
@@ -185,6 +185,10 @@
 <div class="grid">
   <div class="card grid-full">
     <div class="card-label">Activity</div>
+    <div class="activity-item">
+      <div class="activity-date">Nov 30, 2026 — WP0 build</div>
+      <div class="activity-text">Three WP0 pull requests opened, stacked: local server and Electron hardening (53), verified safety copies before updates and daily with a restore-check date (54), undo for automatic runs (55). 206 automated tests pass. Waiting for Elizabeth to review and merge, then rebuild the installer.</div>
+    </div>
     <div class="activity-item">
       <div class="activity-date">Nov 27, 2026 — Planning</div>
       <div class="activity-text">Change spec written (WP0 to WP15) and checked against the ClickUp backlog. Persona marker and coffee chat review folded in. Phase 3 registered at 0%.</div>
