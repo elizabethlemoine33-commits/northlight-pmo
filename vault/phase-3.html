@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northlight Vault — Phase 3 PMO Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --midnight: #0E0E14;
+    --surface:  #12121E;
+    --border:   #1E2035;
+    --border2:  #2A2A48;
+    --text:     #FFFFFF;
+    --cloud:    #C8CCE0;
+    --haze:     #BCC2DC;
+    --muted:    #99A1B6;
+    --glacial:  #4FC3C8;
+    --boreal:   #5B8DD9;
+    --dusk:     #8B6FD4;
+    --aurora:   #C46FAA;
+    --green:    #3BAA6E;
+    --yellow:   #D4A017;
+    --red:      #C44F4F;
+  }
+  body { background: var(--midnight); color: var(--cloud); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; padding: 32px; }
+  .top-bar { height: 3px; background: linear-gradient(90deg, #4FC3C8 0%, #5B8DD9 30%, #8B6FD4 65%, #C46FAA 100%); margin: -32px -32px 32px; }
+
+  .header { margin-bottom: 28px; }
+  .phase-label { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dusk); margin-bottom: 6px; }
+  .title { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .progress-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; }
+  .progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-label { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .progress-pct { font-size: 26px; font-weight: 700; color: var(--text); }
+  .progress-bar-bg { background: var(--border); border-radius: 4px; height: 6px; }
+  .progress-bar-fill { background: linear-gradient(90deg, #4FC3C8, #8B6FD4); border-radius: 4px; height: 6px; }
+  .progress-outcome { color: var(--haze); font-size: 13px; margin-top: 10px; }
+  .progress-counts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
+  .progress-count { font-size: 13px; color: var(--muted); }
+  .progress-count strong { color: var(--cloud); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .grid-full { grid-column: 1 / -1; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } body { padding: 20px; } .top-bar { margin: -20px -20px 24px; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card-label { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+  .table { width: 100%; border-collapse: collapse; }
+  .table th { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 12px 8px 0; text-align: left; border-bottom: 1px solid var(--border); }
+  .table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+  .table tr:last-child td { border-bottom: none; }
+  .cell-name { color: var(--cloud); font-size: 14px; font-weight: 500; }
+  .cell-note { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .cell-date { color: var(--muted); white-space: nowrap; }
+  @media (max-width: 640px) { .table, .table tbody, .table tr, .table td { display: block; } .table thead { display: none; } .table td { padding: 4px 0; border-bottom: none; } .table tr { padding: 8px 0; border-bottom: 1px solid var(--border); } }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-done       { background: rgba(59,170,110,0.15); color: #4CC785; border: 1px solid rgba(59,170,110,0.35); }
+  .badge-inprogress { background: rgba(91,141,217,0.15); color: var(--boreal); border: 1px solid rgba(91,141,217,0.3); }
+  .badge-queued     { background: rgba(212,160,23,0.12); color: #E0B030; border: 1px solid rgba(212,160,23,0.3); }
+  .badge-deferred   { background: rgba(153,161,182,0.10); color: var(--muted); border: 1px solid var(--border2); }
+  .badge-high       { background: rgba(196,79,79,0.15); color: #E07070; border: 1px solid rgba(196,79,79,0.35); }
+  .badge-normal     { background: rgba(91,141,217,0.15); color: var(--boreal); border: 1px solid rgba(91,141,217,0.3); }
+  .badge-low        { background: rgba(153,161,182,0.10); color: var(--muted); border: 1px solid var(--border2); }
+
+  .issue-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .issue-item:last-child { border-bottom: none; }
+  .issue-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); margin-top: 7px; flex-shrink: 0; }
+  .issue-dot.red { background: var(--red); }
+  .issue-dot.muted { background: var(--muted); }
+  .issue-dot.green { background: var(--green); }
+  .issue-text { color: var(--cloud); font-size: 14px; }
+  .issue-note { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .activity-item { padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-date { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .activity-text { color: var(--cloud); font-size: 14px; }
+
+  .callout { background: rgba(91,141,217,0.07); border: 1px solid rgba(91,141,217,0.2); border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
+  .callout-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--boreal); margin-bottom: 6px; }
+  .callout-text { color: var(--haze); font-size: 14px; line-height: 1.6; }
+
+  .footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="header">
+  <div class="phase-label">Northlight Vault · Phase 3</div>
+  <div class="title">Listings &amp; Verification Follow-through</div>
+  <div class="subtitle">25 Nov 2026 → ongoing · Status: In progress · v1.0.7</div>
+</div>
+<div class="callout">
+  <div class="callout-label">Historical Note</div>
+  <div class="callout-text">Phase 3 follows Phase 2 (hardening and readable text, v1.0.5 to v1.0.7). Vault is now stable; this phase is the follow-through with other people: G2, Google and Dropbox, plus keeping the public pages accurate.</div>
+</div>
+<div class="progress-section">
+  <div class="progress-header">
+    <div class="progress-label">Phase Progress</div>
+    <div class="progress-pct">25%</div>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:25%"></div></div>
+  <div class="progress-outcome">Phase 3 in progress — the video, case study and listings are current; G2, Google and Dropbox decisions are waiting on other people or on Elizabeth.</div>
+  <div class="progress-counts"><div class="progress-count"><strong>5</strong> items shipped so far</div><div class="progress-count"><strong>3</strong> decisions logged</div><div class="progress-count"><strong>5</strong> open items</div></div>
+</div>
+<div class="grid">
+  <div class="card grid-full">
+    <div class="card-label">What Has Shipped So Far</div>
+    <table class="table"><thead><tr><th style="width:30%">Item</th><th style="width:16%">Status</th><th>Notes</th></tr></thead><tbody>
+      <tr><td><div class="cell-name">New overview video</div></td><td><span class="badge badge-done">Done</span></td><td><div class="cell-note">25 Nov. About 74 seconds, shows the search filters; on the Vault page (site PR 99). Built without installing anything. Account details covered frame by frame.</div></td></tr>
+      <tr><td><div class="cell-name">Vault case study with live numbers</div></td><td><span class="badge badge-done">Done</span></td><td><div class="cell-note">25 Nov. Reads downloads, latest version and the as-of month from a data file (site PRs 97, 98). A monthly refresh PR is expected from 1 Dec.</div></td></tr>
+      <tr><td><div class="cell-name">G2 and TechBehemoths entries</div></td><td><span class="badge badge-done">Updated</span></td><td><div class="cell-note">25 Nov. G2 listing carries across Capterra, GetApp and Software Advice.</div></td></tr>
+      <tr><td><div class="cell-name">Reply to G2 on the Desktop Search category</div></td><td><span class="badge badge-inprogress">Waiting</span></td><td><div class="cell-note">Told G2 plainly that Vault has no local-file component and asked for a closer category. Waiting on G2.</div></td></tr>
+      <tr><td><div class="cell-name">Vault skill file</div></td><td><span class="badge badge-done">Done</span></td><td><div class="cell-note">New video link and G2 status (dispatcher PR 232).</div></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card grid-full">
+    <div class="card-label">Decisions Log</div>
+    <table class="table"><thead><tr><th style="width:4%">#</th><th style="width:32%">Decision</th><th>Why</th><th style="width:10%">Who</th><th style="width:11%">Date</th></tr></thead><tbody>
+<tr><td>1</td><td class="cell-name">Tell G2 plainly Vault has no local-file component and ask for a closer category</td><td class="cell-note">It only searches connected cloud accounts; claiming otherwise would be untrue.</td><td>Elizabeth</td><td class="cell-date">25 Nov</td></tr>
+<tr><td>2</td><td class="cell-name">Merge each monthly "Vault case study: refresh download count" PR</td><td class="cell-note">Keeps the case study numbers current. First expected 1 Dec 2026.</td><td>Elizabeth</td><td class="cell-date">25 Nov</td></tr>
+<tr><td>3</td><td class="cell-name">After each Vault release, run the Vault download stats workflow from the Actions tab</td><td class="cell-note">So the site follows the latest published version.</td><td>Elizabeth</td><td class="cell-date">25 Nov</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <div class="card-label">Deferred</div>
+<div class="issue-item"><div class="issue-dot muted"></div><div><div class="issue-text">In-app automatic updates</div><div class="issue-note">Needs a signing check, release metadata and a privacy policy change. Backlog.</div></div></div>
+<div class="issue-item"><div class="issue-dot muted"></div><div><div class="issue-text">Work and school Microsoft accounts</div><div class="issue-note">Not planned. Backlog in case a user asks.</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Open Items</div>
+<div class="issue-item"><div class="issue-dot red"></div><div><div class="issue-text">Decide on Google OAuth verification <span class="badge badge-high">High</span></div><div class="issue-note">Submitted 3 Nov. It now needs a yearly security assessment Elizabeth cannot fund for a free app. Do not call the app verified until Google confirms.</div></div></div>
+<div class="issue-item"><div class="issue-dot red"></div><div><div class="issue-text">G2 reply on the category <span class="badge badge-high">High</span></div><div class="issue-note">Waiting. Old 50-second video is still on YouTube.</div></div></div>
+<div class="issue-item"><div class="issue-dot "></div><div><div class="issue-text">Watch for Dropbox production review <span class="badge badge-normal">Normal</span></div><div class="issue-note">Starts at 50 linked users, then two weeks.</div></div></div>
+<div class="issue-item"><div class="issue-dot muted"></div><div><div class="issue-text">Rebuild the packaged skill zip if it is the file uploaded <span class="badge badge-low">Low</span></div><div class="issue-note">install/northlight-vault.zip still has the old text.</div></div></div>
+<div class="issue-item"><div class="issue-dot muted"></div><div><div class="issue-text">Test a real Vault crash alert <span class="badge badge-low">Low</span></div><div class="issue-note">Only the Sentry test notification has been seen.</div></div></div>
+  </div>
+  <div class="card grid-full">
+    <div class="card-label">Activity Timeline</div>
+<div class="activity-item"><div class="activity-date">25 Nov 2026</div><div class="activity-text">New overview video published on the Vault page. Case study reads live numbers. G2 listing and TechBehemoths entry updated. G2 replied to on the category case. Vault skill file updated.</div></div>
+<div class="activity-item"><div class="activity-date">26 Nov 2026</div><div class="activity-text">G2 re-request task in ClickUp marked complete.</div></div>
+  </div>
+</div>
+<div class="footer">
+  <span>Northlight Vault · Phase 3 PMO · 30 Nov 2026</span>
+  <span>Sources: Vault repo releases and PRs, #northlight-build-log, ClickUp Vault list</span>
+</div>
+</body>
+</html>
