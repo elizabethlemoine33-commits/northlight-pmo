@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-11-30 | WP0 merged, installer built | Pull requests 53, 54 and 55 merged. Version 0.5.0 installer built (PR 56 carries the version number). Waiting for Elizabeth to install it and check Settings and Activity. WP0 still in progress: Electron version line and per-package audit coverage. | Phase 3 — 0% (1 item in progress) |
 | 2026-11-30 | WP0 built, awaiting merge | Pull requests 53 (local server and Electron hardening), 54 (verified safety copies, restore-check date) and 55 (undo for automatic runs), stacked, 206 tests passing, none merged yet. WP0 card in progress; Electron version line and per-package audit coverage still to build. | Phase 3 — 0% (1 item in progress) |
 | 2026-11-27 | Phase 3 planned | Safety, Daily Use and Results registered at 0%. Source: change spec of 27 Nov 2026 (WP0 to WP15) plus the persona marker and the coffee chat campaign review folded in from the backlog. Nothing built. | Phase 3 — 0% |
 | 2026-11-12 to 2026-11-19 | Between phases (recorded late) | PRs 28 to 51 merged and not on any earlier dashboard, taken from the merge log: bulk actions, goal reports and drill-downs, fixed navigation and Back, open-record tabs, automatic follow-up dates, decline suggestions, Missed stage, Grow network routine folder, audit log (version 0.4.0). Dates and titles from the git merge log only; contents not re-verified. | Phase 2 close to Phase 3 |
