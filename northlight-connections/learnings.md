@@ -4,6 +4,13 @@
 
 ---
 
+## Phase 3 — WP0 build (2026-11-30)
+
+- Automated tests do not see how a real browser window sends headers. A security check that passed every test (links, scripted requests) refused every ordinary form button in the installed app, because Chromium sends `Origin: null` on a form post when the referrer policy is `no-referrer`. Before every installer build, run `npm run smoke`, which drives the real Electron window (a menu link and a form button) on a throwaway database.
+- Stacked pull requests must be pointed at `main` before merging, or a merge lands in the previous branch instead of main.
+
+---
+
 ## Phase 2 — Privacy, Reminders and Connectors (2026-11-12)
 
 - Claude desktop installed from the Microsoft Store redirects files that its child programs write under AppData and then shows them the private copy. A stray test copy of the data folder made the connector read a blank database and write its log where the app could not see it. Never run the app against the default data folder from a development session; the connector now detects a private copy and says so.

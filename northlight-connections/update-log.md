@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-11-30 | WP0 regression fixed (0.5.1) | Installed 0.5.0 refused every form button (Chromium sends Origin null on a form post under a no-referrer policy; the new origin check treated it as another website). Nothing lost. Fixed in pull request 57 (version 0.5.1), with a real-window smoke test (npm run smoke) added to the release routine. 0.5.1 installer built; waiting for Elizabeth to merge and install. | Phase 3 — 0% (1 item in progress) |
 | 2026-11-30 | WP0 merged, installer built | Pull requests 53, 54 and 55 merged. Version 0.5.0 installer built (PR 56 carries the version number). Waiting for Elizabeth to install it and check Settings and Activity. WP0 still in progress: Electron version line and per-package audit coverage. | Phase 3 — 0% (1 item in progress) |
 | 2026-11-30 | WP0 built, awaiting merge | Pull requests 53 (local server and Electron hardening), 54 (verified safety copies, restore-check date) and 55 (undo for automatic runs), stacked, 206 tests passing, none merged yet. WP0 card in progress; Electron version line and per-package audit coverage still to build. | Phase 3 — 0% (1 item in progress) |
 | 2026-11-27 | Phase 3 planned | Safety, Daily Use and Results registered at 0%. Source: change spec of 27 Nov 2026 (WP0 to WP15) plus the persona marker and the coffee chat campaign review folded in from the backlog. Nothing built. | Phase 3 — 0% |
