@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-11-30 | Round 1: WP4 built | Pull request 62 open for review: booked meeting day and time on the person page (new column, calendar import reads the Halifax time, banner at the top right until Held, manual field, Today note and People Meeting column). 226 tests pass. WP5 (layout pass) and WP6 (menu) still to come. | Phase 3 — 20% (4 of 20 done, WP4 in review) |
 | 2026-11-30 | Round 1: WP1 to WP3 merged, WP4 started | Pull requests 59, 60 and 61 merged (a docs conflict between 60 and 61 was resolved). WP1 bigger notes box, WP2 Today in batches of 15, WP3 goal filter shows only that goal's stage are done. The installer for them is built at the end of the round. WP4 (booked meeting day and time) started. | Phase 3 — 20% (4 of 20 done) |
 | 2026-11-30 | Round 1: WP1 to WP3 built | Pull requests open for review: WP1 bigger notes box (59), WP2 Today in batches of 15 (60), WP3 goal filter shows only that goal's stage (61). Each with tests; all pass, smoke OK. Installer built at the end of Round 1. | Phase 3 — 5% (WP0 done, 3 in review) |
 | 2026-11-30 | WP0 done, WP1 started | PR 58 (version 0.5.2) merged and installed; About shows the versions. WP0 complete (PRs 53, 54, 55, 57, 58). WP1 (bigger notes box) started. | Phase 3 — 5% (1 of 20 done) |
