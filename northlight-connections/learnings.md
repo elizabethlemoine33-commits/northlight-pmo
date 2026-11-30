@@ -4,6 +4,12 @@
 
 ---
 
+## Phase 3 — Round 1 (2026-11-30)
+
+- Removing a built-in control (the native menu bar) removes everything on it, not just what you meant to hide. Hiding the bar also removed View, Reload, which Elizabeth found on first install; list what a control provides before taking it away, and give each thing a new home (a Reload button in the app bar).
+- Several pull requests that edit the same line (an import list, a docs section) conflict as soon as the first merges. When slices touch shared files, merge them one at a time and rebase the next onto main, or keep their edits to different lines.
+- The real-window smoke test (npm run smoke) paid for itself again: it proves what the app bar, the Data menu and Reload actually do in the desktop window, which unit tests cannot.
+
 ## Phase 3 — WP0 build (2026-11-30)
 
 - Automated tests do not see how a real browser window sends headers. A security check that passed every test (links, scripted requests) refused every ordinary form button in the installed app, because Chromium sends `Origin: null` on a form post when the referrer policy is `no-referrer`. Before every installer build, run `npm run smoke`, which drives the real Electron window (a menu link and a form button) on a throwaway database.
