@@ -38,12 +38,12 @@
 <div class="top-bar"></div>
 <div class="phase-label">Northlight OS · Phase 16 · Compliance Dashboard</div>
 <h1>Phase 16 — Compliance Dashboard: current state</h1>
-<div class="subtitle">As of Nov 20, 2026 (end of day). State only; history is in os/update-log.md and os/learnings.md. Detail: dashboard/specs/ in northlight-dispatcher. Statuses are what was confirmed in the session; anything not confirmed is marked Unverified. Rebuilt from scratch on Nov 20 (the Nov 11 version had gone stale).</div>
+<div class="subtitle">As of Nov 30, 2026 (end of day). State only; history is in os/update-log.md and os/learnings.md. Detail: dashboard/specs/ in northlight-dispatcher. Statuses are what was confirmed in the session; anything not confirmed is marked Unverified. Rebuilt from scratch on Nov 20, refreshed Nov 30 to add the Nov 23 to 30 security hardening, dependency and Sam work. Finance Tab work now lives in its own project and is not counted here. The Nov 20 count said 18 of 24; the table then held 20 rows with 14 Done, so the percentage is now counted from the rows themselves.</div>
 <div class="card">
   <div class="card-label">Progress (recalculated from the rows below)</div>
-  <div class="pct">75%</div>
-  <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
-  <div class="counts"><strong>18</strong> of 24 tracked items Done · <strong>1</strong> Partial · <strong>1</strong> Unverified · <strong>3</strong> Queued · <strong>1</strong> Not started. The 24 rows are the items listed here, not a fixed plan; the count changes as items are added.</div>
+  <div class="pct">78%</div>
+  <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
+  <div class="counts"><strong>18</strong> of 23 tracked items Done · <strong>1</strong> Partial · <strong>3</strong> Queued · <strong>1</strong> Not started. The 23 rows are the items listed here, not a fixed plan; the count changes as items are added.</div>
 </div>
 <div class="card">
   <div class="card-label">Build blocks</div>
@@ -64,7 +64,10 @@
   <tr><td>Evidence upload and evidence freshness<div class="note">ClickUp 1dfjxwv1rtj complete. The percentage shows from the first upload and fills as Elizabeth finishes uploading evidence.</div></td><td><span class="badge done">Done</span></td></tr>
   <tr><td>User handbook<div class="note">Manual updated Nov 19 (register statuses, score, supplier-notice steps, journal, Riley, section 13.9 for the Drive count). ClickUp 1dfjxwv2u55 still in progress; refine after the December drill.</div></td><td><span class="badge partial">Partial</span></td></tr>
   <tr><td>Combined "Northlight score" (30/30/40)<div class="note">ClickUp 1dfjxwv1rtk complete; described in the manual.</div></td><td><span class="badge done">Done</span></td></tr>
-  <tr><td>Finance books cleanup and adjustment panel (Finance Tab project, own sessions)<div class="note">Ledger and receipt links merged Nov 19 to 20 in the Finance Tab project. Amendment A4 status was not relayed in this session.</div></td><td><span class="badge unverified">Unverified</span></td></tr>
+  <tr><td>Security hardening after the Cyber Centre reports (Nov 23 to 24)<div class="note">Drive-store append route now uses the same key check and wrong-key limiter as the batch route (PR #205); old dispatcher key accepted for a short overlap during rotation, until a date Elizabeth sets (PRs #207, #209); Needs-attention alert when API keys are refused repeatedly (PRs #208, #209); sign-in hardening; signed approval required before a blog post is published (PR #212); daily check that every blog commit has a recorded approval (PR #215); blog commits use a single-repository site token and the PMO write has its own variable (PR #228); amendment A10 numbered and recorded (PR #218). Casey reviewed the plan and the PRs.</div></td><td><span class="badge done">Done</span></td></tr>
+  <tr><td>Prompt-injection tripwire and Claude-call inventory<div class="note">Tripwire improved from 11 of 33 to 26 of 35 red-team attempts caught (PR #219); a count of how often it flags outside text, with a monthly count-only note to Elizabeth (PR #226); a test that lists every file that calls Claude and the kind of text it reads, and fails when a new call is not listed; the old direct newsletter-to-blog route switched off.</div></td><td><span class="badge done">Done</span></td></tr>
+  <tr><td>Dependency updates (dispatcher dashboard)<div class="note">Vite 5 to 7 clears the dev-server alerts (PR #170); zod, puppeteer and axios bumps (PRs #165, #153).</div></td><td><span class="badge done">Done</span></td></tr>
+  <tr><td>Sam (Founder Coach) fixes and Focus page statuses (Nov 30)<div class="note">Sam: definitions, correct facts, task-level activity, Sonnet (PR #233); posts in #founder-coach, remembers what was said, reads reactions (PR #234); reads the glossary from the ClickUp doc (PR #235). Focus page: paused and closed projects are not stalled, hidden back-end projects are not listed (PR #236).</div></td><td><span class="badge done">Done</span></td></tr>
   <tr><td>Drill tag and quarterly drills<div class="note">Tag nl-drill-live built (PR #137). Dec 14: the Oct 21 Railway incident is rerun as the real replay. The paper check of all 14 questions passed. Not yet exercised on live data.</div></td><td><span class="badge queued">Queued</span> <div class="note">Waiting for Dec 14</div></td></tr>
   <tr><td>Break-glass fallback and hourly heartbeat<div class="note">Elizabeth decided Nov 20 not to build the heartbeat for now. A stopped Dispatcher is noticed at the next run or by Riley's missing-journal rule.</div></td><td><span class="badge queued">Queued</span> <div class="note">Deferred; needs her approval for any Apps Script</div></td></tr>
   <tr><td>Phone alerts for red only<div class="note">ClickUp 1dfjxwv18fd</div></td><td><span class="badge queued">Queued</span> <div class="note">On hold (Nov 20): on Slack either everything beeps or nothing does, and no new tool is wanted</div></td></tr>
@@ -76,11 +79,13 @@
   <ul>
     <li>Railway audit logs (who changed a variable) are an Enterprise feature; the account has none. Known gap, recorded in the Decision Log.</li>
     <li>The compliance agent has no amber banner level (only normal and critical); Riley reports by Slack. Offered, not started.</li>
-    <li>First check of Riley's second run (the first with one message per finding) and of the journal is due the morning after Nov 20.</li>
+    <li>First check of Riley's second run (the first with one message per finding) and of the journal was due the morning after Nov 20; not re-checked in this refresh.</li>
     <li>CEED has not replied about the three public test forms; when it does, close them and update the Drive count baseline with a reason.</li>
-    <li>Vault Google verification decision is parked (ClickUp 1dfjxwv0y3c).</li>
+    <li>Vault Google verification decision is open: it now needs a yearly security assessment (see the Vault project).</li>
     <li>Design limits written down: the key checklist guesses from credential names; images and PDFs cannot be scanned for keys on upload.</li>
     <li>Carried from Nov 11 and not re-checked: first-signal time for register-created records cannot be corrected; "no log available" reviews carry no reason; a leftover remote branch origin/pmo-compliance-dashboard-nov10 in the dispatcher repo.</li>
+    <li>Security follow-ups still open: the end-of-work request for the ISMS scribe is drafted, not sent (ClickUp 1dfjxwv7dku); the temporary GitHub token fallback in lib/github-tokens.js is still to remove (1dfjxwv7dq4); the dashboard panels handle a signed-out session unevenly (1dfjxwv7dq5); Elizabeth still to rotate the dispatcher key and add the two new tokens to the 90-day rotation reminders.</li>
+    <li>The unreachable old Aurora blog-commit code in lib/skills/publish.js is to be removed after a quarter with no alert (ClickUp 1dfjxwv7dq7, due late Feb 2027).</li>
   </ul>
 </div>
 <div class="card">
@@ -88,6 +93,7 @@
   <ul>
     <li>Week of Dec 14 (Dec 14): first drill, the Oct 21 Railway incident rerun as the real replay.</li>
     <li>Dec 21: LinkedIn token expires; Elizabeth reconnects it.</li>
+    <li>Dec 1: monthly Drive sharing count and the first monthly count-only note on the injection tripwire.</li>
     <li>1st of each month, 6 am: Drive sharing count.</li>
     <li>Mid-February 2027 (about 90 days after Riley went live on Nov 19): keep, shrink or archive review (ClickUp 1dfjxwv4np6).</li>
     <li>Mid-March 2027: second quarterly drill.</li>
@@ -95,12 +101,14 @@
   </ul>
 </div>
 <div class="card">
-  <div class="card-label">Recent activity (this session, Nov 19 to 20)</div>
+  <div class="card-label">Recent activity (Nov 19 to 30)</div>
   <ul>
     <li>Riley built, tuned twice and switched on; part switches 3.2, 3.3 and 3.4 all on; journal fixed and live.</li>
     <li>Register statuses redesigned (six), watcher fixed after false reds; compact banner; supplier-notice negation fix; supplier alert follows its draft.</li>
     <li>Amendments A7 and A8, OPS-001 exception and IRP-001 targets published after Elizabeth's approval; Drive sharing count and integrity badges live.</li>
     <li>Casey's questions answered in #northlight-build-log; ClickUp updated (polish list closed, phone alerts on hold, repo-risk task commented).</li>
+    <li>Nov 23 to 24: security hardening after the Cyber Centre reports (key check, key rotation overlap, refused-key alert, signed publish approval, daily blog-commit check, injection tripwire, token split). Casey reviewed each PR.</li>
+    <li>Nov 30: Sam fixed (definitions, memory, reactions, glossary from ClickUp) and the Focus page no longer calls paused or closed projects stalled.</li>
   </ul>
 </div>
 </body>
