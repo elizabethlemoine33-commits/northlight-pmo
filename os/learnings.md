@@ -1,6 +1,6 @@
 ---
 phase: Phase 16 — Compliance Dashboard (in progress; number proposed)
-completed: in progress, entries of 2026-11-11 and 2026-11-20
+completed: in progress, entries of 2026-11-11, 2026-11-20 and 2026-11-30
 ---
 
 ## Phase 16 Learnings (so far)
@@ -24,6 +24,12 @@ completed: in progress, entries of 2026-11-11 and 2026-11-20
 - **Say what the plan cannot do, then accept it in the Decision Log** — private repos on the free GitHub plan cannot have branch protection or secret scanning, and Railway audit logs are Enterprise-only. "Main is protected" was true only for public repos and was corrected in four files; the acceptances carry compensating controls and a review date (2027-05-20).
 - **A shared checkout is not safe for uncommitted work** — another session ran a hard reset and wiped uncommitted edits. Work goes in a git worktree, staged by explicit path, removed after the PR merges.
 - **Close small backlog items on purpose** — Kit wording and the IONOS relevance rule were closed as won't do (Slack muting covers the noise), and the hourly heartbeat was dropped; each has a stated reason, so none sits open by default.
+- **A tripwire is only as good as its false-alarm list, and measuring it is what makes it honest** (Nov 23 to 24) - writing the tests found two attacks it missed and one ordinary sentence it flagged; the catch rate went from 11 of 33 to 26 of 35. Run new tests against the old code to prove they can fail.
+- **A list that has to be updated when someone adds a Claude call is a better control than a reminder** - the test that lists every file that calls Claude fails when a new one is not listed.
+- **The publish gate trusted where a call came from, not proof of approval** - it now needs a signed approval, and a daily check looks for any blog commit without one.
+- **A token that quietly does everything is a risk of its own** - the audit found one that could have pushed code Railway would run; blog commits now use a single-repository token and the PMO write has its own variable.
+- **Trace the code before presenting a gap** - the newsletter route looked like a live hole and a certain false alarm; neither was true.
+- **A health check that shares a queue with the work it checks can look red when the queue is merely busy**, and reading the audit log's real row shape caught a bug the first tests could not.
 
 ---
 phase: Phase 15 — Retire Blue Bear, Social Posts & Sonnet 5.5 Migration
