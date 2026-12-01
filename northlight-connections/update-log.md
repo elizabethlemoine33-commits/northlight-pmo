@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-12-02 | Round 3 installed and confirmed | Version 0.7.0 installed by Elizabeth after a backup and confirmed working (WP10 to WP16 done; WP17 job-title condition live). Still hers: persona privacy wording, the two-track decisions, ISMS text updates, and the dispatcher 401. | Phase 3 — 95% (19 of 20 done) |
 | 2026-12-02 | Round 3 built | WP10 update files and To review (PR 76), WP11 person card (77), WP11b log box and channel wording (78), WP14 Settings pages and Grow network automation (79), WP15 templates (80), WP13 Results (81), WP12 docs (82), WP16 persona (83) and WP17 job-title condition (84) merged; version 0.7.0 installer built (PR 85). 329 tests and the real-window smoke pass. Waiting for Elizabeth to back up and install; privacy wording for the persona and the two-track decisions are still hers. | Phase 3 — 85% (11 of 20 installed, 9 built) |
 | 2026-12-01 | Round 2 installed and confirmed | Version 0.6.0 installed by Elizabeth after a backup; person windows, Aurora invites and AND filters confirmed working. Round 3 (WP10 onward) is next. | Phase 3 — 55% (11 of 20 done) |
 | 2026-12-01 | Round 2 built | WP7 person windows with right-click menu (PR 71), WP8 Aurora Brief invites (PR 72) and WP9 AND filters (PR 73) merged; version 0.6.0 built (PR 74 for the version number). Real-window smoke now covers person windows and Add condition. Waiting for Elizabeth to back up and install; right-click menu and middle-click to be checked by hand. | Phase 3 — 55% (11 of 20 done) |
