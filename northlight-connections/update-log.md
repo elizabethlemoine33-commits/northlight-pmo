@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-12-01 | Round 2 installed and confirmed | Version 0.6.0 installed by Elizabeth after a backup; person windows, Aurora invites and AND filters confirmed working. Round 3 (WP10 onward) is next. | Phase 3 — 55% (11 of 20 done) |
 | 2026-12-01 | Round 2 built | WP7 person windows with right-click menu (PR 71), WP8 Aurora Brief invites (PR 72) and WP9 AND filters (PR 73) merged; version 0.6.0 built (PR 74 for the version number). Real-window smoke now covers person windows and Add condition. Waiting for Elizabeth to back up and install; right-click menu and middle-click to be checked by hand. | Phase 3 — 55% (11 of 20 done) |
 | 2026-12-01 | Goal purpose line built | Pull request 70 open for review: an optional one-line "What this goal is for" on a goal (typed on the New goal form, editable while the goal is active, shown under the goal's name), added at Elizabeth's request after she created the Work opportunity goal. ClickUp writes went through the connector at her instruction because the dispatcher key returned 401 (to be checked). Round 2 not started yet. | Phase 3 — 40% (8 of 20 done) |
 | 2026-12-01 | Work opportunity goal created | Elizabeth created the Work opportunity goal in the app (no time frame, target or rules; filled by hand). Finding: an active goal has no place for a one-line description (the notes only appear on an archived goal). | Phase 3 — 40% (8 of 20 done) |
