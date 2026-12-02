@@ -1,7 +1,7 @@
 {
-  "refreshed_at": "2026-12-01T04:06:54.904Z",
-  "triggered_by": "manual",
-  "open_total": 16,
+  "refreshed_at": "2026-12-02T12:00:10.160Z",
+  "triggered_by": "schedule",
+  "open_total": 15,
   "projects": [
     {
       "id": "northlight-os",
@@ -87,19 +87,19 @@
         "stale_in_progress": [
           {
             "name": "Compliance agent: scope an agent that checks decisions and actions against ISO 27001 and 42001 (phase 2)",
-            "days_untouched": 10
+            "days_untouched": 11
           },
           {
             "name": "Daily journal: one dated entry per day of what we did and why (phase 2, after the first compliance dashboard phases)",
-            "days_untouched": 10
+            "days_untouched": 11
           },
           {
             "name": "User handbook: update for the compliance dashboard and incident process",
-            "days_untouched": 10
+            "days_untouched": 11
           },
           {
             "name": "ISMS change queue (scribe)",
-            "days_untouched": 5
+            "days_untouched": 6
           }
         ]
       },
@@ -273,12 +273,12 @@
         }
       ],
       "activity": {
-        "created_last_14d": 1,
+        "created_last_14d": 0,
         "done_last_14d": 3,
         "stale_in_progress": [
           {
             "name": "Review EveryExpert results and decide whether to keep the free Coffee Chat listing",
-            "days_untouched": 0
+            "days_untouched": 1
           }
         ]
       },
@@ -438,49 +438,39 @@
       "current_phase": "3",
       "current_phase_title": "Safety, Daily Use and Results",
       "phase_started": "2026-11-27",
-      "open_count": 1,
-      "backlog_count": 12,
-      "ready_count": 1,
+      "open_count": 0,
+      "backlog_count": 1,
+      "ready_count": 0,
       "in_progress_count": 0,
-      "done_count": 7,
-      "top_items": [
-        {
-          "name": "P3 Work opportunity goal in the app (Elizabeth, no code)",
-          "priority": "normal"
-        }
-      ],
-      "ready_items": [
-        {
-          "name": "P3 Work opportunity goal in the app (Elizabeth, no code)",
-          "priority": "normal"
-        }
-      ],
+      "done_count": 21,
+      "top_items": [],
+      "ready_items": [],
       "in_progress_items": [],
       "done_items": [
         {
-          "name": "P3 WP6 Menu revamp (option A recommended)",
+          "name": "P3 Goal purpose line (\"What this goal is for\")",
           "priority": "normal"
         },
         {
-          "name": "P3 WP5 Layout pass: person card, Today dashboard, row template, names",
+          "name": "P3 WP12 Docs and policy text in step",
           "priority": "normal"
         },
         {
-          "name": "P3 WP4 Booked meeting day and time on the person page",
+          "name": "P3 WP13 Results dashboard",
           "priority": "normal"
         },
         {
-          "name": "P3 WP3 Goal filter shows only that goal's stage",
+          "name": "P3 WP15 Message templates and what works",
           "priority": "normal"
         },
         {
-          "name": "P3 WP2 Today in batches of 15",
+          "name": "P3 WP14 Settings pages and Grow network automation",
           "priority": "normal"
         }
       ],
       "activity": {
-        "created_last_14d": 21,
-        "done_last_14d": 8,
+        "created_last_14d": 23,
+        "done_last_14d": 22,
         "stale_in_progress": []
       },
       "decisions": [],
@@ -562,15 +552,15 @@
         "stale_in_progress": [
           {
             "name": "Finance tab, phase 7: cash flow, tax set-aside, home office, equipment, accountant package, CFO agent",
-            "days_untouched": 0
+            "days_untouched": 1
           },
           {
             "name": "Finance tab, phase 6: revenue recognition and invoicing",
-            "days_untouched": 0
+            "days_untouched": 1
           },
           {
             "name": "Finance tab: project overview",
-            "days_untouched": 0
+            "days_untouched": 1
           }
         ]
       },
