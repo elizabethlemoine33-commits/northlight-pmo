@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Analytics and Posting — Phase 1 Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --midnight: #0E0E14;
+    --surface:  #12121E;
+    --border:   #1E2035;
+    --border2:  #2A2A48;
+    --text:     #FFFFFF;
+    --cloud:    #C8CCE0;
+    --haze:     #B0B8D8;
+    --muted:    #8A92A8;
+    --glacial:  #4FC3C8;
+    --boreal:   #5B8DD9;
+    --dusk:     #8B6FD4;
+    --aurora:   #C46FAA;
+    --green:    #3BAA6E;
+    --yellow:   #D4A017;
+    --red:      #C44F4F;
+  }
+  body { background: var(--midnight); color: var(--cloud); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; padding: 32px; }
+  .top-bar { height: 3px; background: linear-gradient(90deg, #4FC3C8 0%, #5B8DD9 30%, #8B6FD4 65%, #C46FAA 100%); margin: -32px -32px 32px; }
+
+  .header { margin-bottom: 28px; }
+  .phase-label { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dusk); margin-bottom: 6px; }
+  .title { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  .progress-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; }
+  .progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .progress-pct { font-size: 24px; font-weight: 700; color: var(--text); }
+  .progress-bar-bg { background: var(--border); border-radius: 4px; height: 6px; }
+  .progress-bar-fill { background: linear-gradient(90deg, #4FC3C8, #8B6FD4); border-radius: 4px; height: 6px; }
+  .progress-counts { display: flex; gap: 20px; margin-top: 10px; }
+  .progress-count { font-size: 11px; color: var(--muted); }
+  .progress-count strong { color: var(--cloud); }
+
+  .phase-strip { display: flex; gap: 8px; margin-bottom: 24px; }
+  .phase-chip { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .phase-chip.done { border-color: rgba(59,170,110,0.3); background: rgba(59,170,110,0.06); }
+  .phase-chip-label { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .phase-chip.done .phase-chip-label { color: var(--green); }
+  .phase-chip-name { font-size: 12px; color: var(--cloud); font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .grid-full { grid-column: 1 / -1; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .card-sublabel { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dusk); margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  .block-table { width: 100%; border-collapse: collapse; }
+  .block-table th { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 0 0 8px; text-align: left; border-bottom: 1px solid var(--border); }
+  .block-table td { padding: 8px 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .block-table tr:last-child td { border-bottom: none; }
+  .block-name { color: var(--cloud); font-size: 12px; }
+  .block-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  .badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-done       { background: rgba(59,170,110,0.15); color: var(--green); border: 1px solid rgba(59,170,110,0.3); }
+  .badge-inprogress { background: rgba(91,141,217,0.15); color: var(--boreal); border: 1px solid rgba(91,141,217,0.3); }
+  .badge-notstarted { background: rgba(138,146,168,0.10); color: var(--muted); border: 1px solid var(--border); }
+  .badge-queued     { background: rgba(212,160,23,0.12); color: var(--yellow); border: 1px solid rgba(212,160,23,0.25); }
+
+  .decision-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .decision-item:last-child { border-bottom: none; }
+  .decision-title { color: var(--cloud); font-size: 12px; font-weight: 500; }
+  .decision-rationale { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  .issue-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .issue-item:last-child { border-bottom: none; }
+  .issue-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .dot-yellow { background: var(--yellow); }
+  .dot-blue   { background: var(--boreal); }
+  .dot-muted  { background: var(--muted); }
+  .issue-text { color: var(--cloud); font-size: 12px; }
+  .issue-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  .activity-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-date { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .activity-text { color: var(--cloud); font-size: 12px; }
+
+  .callout { background: rgba(91,141,217,0.07); border: 1px solid rgba(91,141,217,0.2); border-radius: 8px; padding: 12px 14px; margin-bottom: 24px; }
+  .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--boreal); margin-bottom: 6px; }
+  .callout-text { color: var(--haze); font-size: 12px; line-height: 1.6; }
+
+  .footer { color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); padding-top: 16px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+
+<div class="header">
+  <div class="phase-label">Marketing Analytics and Posting · Phase 1</div>
+  <div class="title">Analytics pages and live data</div>
+  <div class="subtitle">2026-12-04 to 2026-12-05 · Status: Closed</div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <div class="progress-label">Phase Progress</div>
+    <div class="progress-pct">100%</div>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+  <div class="progress-counts"><div class="progress-count"><strong>12</strong> pieces shipped</div><div class="progress-count"><strong>2</strong> open items</div><div class="progress-count">Estimate, set by hand</div></div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">Context</div>
+  <div class="callout-text">Marketing > Analytics in the Northlight OS was rebuilt as seven pages and filled with live numbers wherever an API allows. A blank number is never shown as zero. Every change was a pull request that Elizabeth merged.</div>
+</div>
+
+<div class="grid">
+  <div class="card grid-full">
+    <div class="card-label">What Shipped</div>
+    <table class="block-table">
+      <thead><tr><th>Piece</th><th>What it does</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Analytics pages</div><div class="block-note">PRs 241 to 260 · 4 Dec</div></td>
+          <td style="width: 46%"><div class="block-name">Overview, LinkedIn, Newsletter, Website, Company page, Search and GEO, and Other platforms, with the last reading kept between tabs.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">LinkedIn per-post analytics</div><div class="block-note">PRs 241 to 245, 254 · 4 Dec</div></td>
+          <td style="width: 46%"><div class="block-name">Impressions, reach, reactions, saves, link clicks and profile views for each personal post, topped up a few posts at a time within LinkedIn's call limit.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Threads and company-page posts</div><div class="block-note">PRs 259, 260 · 4 Dec</div></td>
+          <td style="width: 46%"><div class="block-name">Automatic Buffer pull for Threads; company-page posts kept out of the personal LinkedIn table.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Goals: live LinkedIn impressions</div><div class="block-note">PR 261</div></td>
+          <td style="width: 46%"><div class="block-name">The impressions key result reads LinkedIn directly instead of an export.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Company page: live follower count</div><div class="block-note">PR 262</div></td>
+          <td style="width: 46%"><div class="block-name">Follower count from LinkedIn every six hours.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Google Search Console and Bing</div><div class="block-note">PRs 263 to 266</div></td>
+          <td style="width: 46%"><div class="block-name">Clicks, impressions, CTR and position by calendar month, pulled automatically. Search Console uses the personal Google sign-in.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">YouTube</div><div class="block-note">PRs 264, 267</div></td>
+          <td style="width: 46%"><div class="block-name">Subscribers and monthly views pulled automatically.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Live</span></td>
+        </tr>
+        <tr>
+          <td style="width: 34%"><div class="block-name">Video-post analytics fix</div><div class="block-note">PR 268</div></td>
+          <td style="width: 46%"><div class="block-name">Video posts now ask LinkedIn with the key ugc, not ugcPost; a failing post rests for a day.</div></td>
+          <td style="width: 20%"><span class="badge badge-done">Merged</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-label">Decisions</div>
+    <div class="decision-item"><div class="decision-title">Search Console uses the personal Google sign-in</div><div class="decision-rationale">An organisation policy blocks service-account keys and was left on. The property owner is the personal account.</div></div>
+    <div class="decision-item"><div class="decision-title">Live pulls overwrite typed values</div><div class="decision-rationale">Elizabeth's decision, so one source is always the truth.</div></div>
+    <div class="decision-item"><div class="decision-title">Blank is never zero</div><div class="decision-rationale">A source that did not answer leaves the slot empty and says so.</div></div>
+    <div class="decision-item"><div class="decision-title">Only complete calendar months, three-day lag</div><div class="decision-rationale">Keeps month totals comparable.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-label">Open items</div>
+    <div class="issue-item"><div class="issue-dot dot-yellow"></div><div><div class="issue-text">Renew the LinkedIn token before 2027-01-04</div><div class="issue-note">It has never refreshed itself. Signing in at /auth/linkedin?posting=1 renews it.</div></div></div>
+    <div class="issue-item"><div class="issue-dot dot-muted"></div><div><div class="issue-text">Numbers still typed by hand</div><div class="issue-note">YouTube thumbnail CTR, Google AI features, indexed pages, Bing AI citations, Reddit: no API source.</div></div></div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card grid-full">
+    <div class="card-label">Activity</div>
+    <div class="activity-item"><div class="activity-date">2026-12-05</div><div class="activity-text">Live data pulls for Goals, company followers, Search Console, Bing and YouTube; video-post analytics fixed. Phase closed.</div></div>
+    <div class="activity-item"><div class="activity-date">2026-12-04</div><div class="activity-text">Analytics pages built and merged, from PR 241 to 260.</div></div>
+  </div>
+</div>
+
+<div class="footer"><span>Marketing Analytics and Posting · Northlight PMO</span><span>Phase 1 · Closed</span></div>
+</body>
+</html>
