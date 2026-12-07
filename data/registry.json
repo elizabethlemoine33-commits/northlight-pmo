@@ -258,17 +258,17 @@
       "drive_brief": null,
       "pmo_folder": "marketing-analytics/",
       "clickup_list_id": "1600440000006212",
-      "current_phase": "2",
-      "current_phase_title": "Direct LinkedIn posting",
-      "phase_started": "2026-12-05",
+      "current_phase": null,
+      "current_phase_title": null,
+      "phase_started": null,
       "registered": "2026-12-05",
-      "last_refreshed": "2026-12-05",
+      "last_refreshed": "2026-12-07",
       "phases": [
         {
           "phase": "2",
           "title": "Direct LinkedIn posting",
           "started": "2026-12-05",
-          "closed": null
+          "closed": "2026-12-07"
         },
         {
           "phase": "1",

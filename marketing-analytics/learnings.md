@@ -4,6 +4,12 @@
 
 ---
 
+## Phase 2 — close (2026-12-07)
+
+- A collapsed section still loads. The "Earlier tools" panel asked Buffer about every past post on each visit and used up the daily limit.
+- A loose text match on a Search Console property can read a test subdomain and show zeros. Match the site exactly.
+- Check what history is already stored before saying there is none: follower counts went back to June.
+
 ## Phase 2 — Direct LinkedIn posting (2026-12-05)
 
 - LinkedIn's Posts API cannot schedule: it accepts only PUBLISHED on create (checked against the 2026-10 docs). Scheduling means the dispatcher holds the post and sends it on the first run after its date.
