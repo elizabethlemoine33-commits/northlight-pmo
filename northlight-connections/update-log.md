@@ -6,6 +6,7 @@
 
 | Date | Session | What Shipped | Phase |
 |---|---|---|---|
+| 2026-12-07 | Monthly rebuild | Version 0.7.2 installed and merged: Electron 45.6.1 (Node 24.23.0). 334 tests and smoke test passed. | Monthly |
 | 2026-12-01 | 0.7.1 installed, Track B pulled out | Version 0.7.1 installed by Elizabeth and confirmed. The Track B views were set up and 19 people (14 by title, 5 fractional) removed from the Fall coffee chats goal: 598 remain in the goal and 435 at Offer sent for the Year end message. First monthly review of the tracks: Monday 4 January 2027. Phase 3 complete. | Phase 3 — 100% (20 of 20 done) |
 | 2026-12-01 | Coffee chat review decided, 0.7.1 built | All six decisions on the two message tracks made by Elizabeth and recorded (docs/COFFEE-REVIEW-2026-12.md, PR 88). Website privacy policy updated (PR 100) and an update note for A5 and A6 added to the live ISMS. Version 0.7.1 built (PR 89): Year end message suggested once at Offer sent, Track B welcome group, Aurora Invited on template send, Grow network funnel on Results. 334 tests and smoke pass. Waiting for Elizabeth's backup, merge and install. | Phase 3 — 95%, WP17 closes once 0.7.1 is installed |
 | 2026-12-01 | Round 3 installed and confirmed | Version 0.7.0 installed by Elizabeth after a backup and confirmed working (WP10 to WP16 done; WP17 job-title condition live). Still hers: persona privacy wording, the two-track decisions, ISMS text updates, and the dispatcher 401. | Phase 3 — 95% (19 of 20 done) |
