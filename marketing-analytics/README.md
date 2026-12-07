@@ -2,7 +2,7 @@
 
 **Status:** Live  
 **Registered:** 2026-12-05  
-**Last refreshed:** 2026-12-05
+**Last refreshed:** 2026-12-07
 
 ## What it is
 The redesigned Marketing > Analytics pages in the Northlight OS (seven pages, filled with live data where an API allows), and posting text straight from the dispatcher to Elizabeth's personal LinkedIn.
@@ -17,7 +17,7 @@ The redesigned Marketing > Analytics pages in the Northlight OS (seven pages, fi
 | Phase | File | Status |
 |---|---|---|
 | Phase 1: Analytics pages and live data | phase-1.html | Closed 2026-12-05 |
-| Phase 2: Direct LinkedIn posting | phase-2.html | Open until Monday's post is confirmed |
+| Phase 2: Direct LinkedIn posting | phase-2.html | Closed 2026-12-07 |
 
 ## Notes
 Separate from Northlight OS (phase 16 stays open) so each has its own ClickUp list and counts. Images, carousels and video are deliberately not part of direct posting (decided 2026-12-05).
